@@ -1,0 +1,22 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: API_GATEWAY_SERVICE
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: PRODUCT-SERVICE
+              uri: http://localhost:8900
+              predicates:
+                - Path=/products/**
+            - id: INVENTORY-SERVICE
+              uri: http://localhost:8901
+              predicates:
+                - Path=/inventory/**
+            - id: ORDER-SERVICE
+              uri: http://localhost:8902
+              predicates:
+                - Path=/order/**

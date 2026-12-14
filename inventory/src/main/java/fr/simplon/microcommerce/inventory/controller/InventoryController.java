@@ -1,8 +1,8 @@
 package fr.simplon.microcommerce.inventory.controller;
 
 import fr.simplon.microcommerce.inventory.dto.CreateInventoryRequest;
-import fr.simplon.microcommerce.inventory.dto.InventoryResponse;
 import fr.simplon.microcommerce.inventory.dto.UpdateInventoryRequest;
+import fr.simplon.microcommerce.inventory.entity.Inventory;
 import fr.simplon.microcommerce.inventory.service.InventoryService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,6 +15,11 @@ public class InventoryController {
 
     public InventoryController(InventoryService service) {
         this.service = service;
+    }
+
+    @GetMapping("/{productId}")
+    public Inventory findByProductId(@PathVariable Long productId) {
+        return service.findById(productId);
     }
 
     @PostMapping

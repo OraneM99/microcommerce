@@ -15,6 +15,10 @@ public class InventoryService {
         this.repository = repository;
     }
 
+    public Inventory findById(Long productId) {
+        return repository.findByProductId(productId).orElseThrow();
+    }
+
     public void create(CreateInventoryRequest request) {
 
         Inventory inventory = new Inventory();
@@ -27,7 +31,7 @@ public class InventoryService {
 
     public void update(Long productId, UpdateInventoryRequest request) {
 
-        Inventory inventory = repository.findById(productId).orElseThrow();
+        Inventory inventory = findById(productId);
 
         inventory.setQuantity(request.quantity());
 
